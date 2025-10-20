@@ -4,50 +4,82 @@ import Profile from "../assets/ImgA/Profile.png";
 import { FaGithub, FaInstagram, FaTwitter, FaLinkedin } from "react-icons/fa";
 
 export default function MyPageA() {
+  const neonTeal = "text-[#01D5A2]";
+  const neonBorder = "border-[#01D5A2]";
+
   return (
     <>
-      <div className="w-full h-lvh flex flex-col items-center bg-black">
-        {/* 1 menu */}
-        <div className="w-10/12 mx-auto flex mt-16 items-center">
-          <div className="flex-1 flex gap-10 text-xl">
-            <a href="#" className="text-white hover:text-yellow-400 transition">
+      {/* 1. Main Container: */}
+      <div className="w-full min-h-screen flex flex-col items-center bg-black pt-8 pb-16">
+        {/* 2. Navbar/Menu Section */}
+        <div
+          style={{ fontFamily: "Monomaniac One" }}
+          className="w-10/12 mx-auto flex items-center justify-between"
+        >
+          {/* Menu Links: จัดซ้าย */}
+          <div className="flex gap-10 text-base md:text-lg">
+            <a href="#" className="text-white hover:text-green-400 transition">
               Portfolio
             </a>
-            <a href="#" className="text-white hover:text-yellow-400 transition">
-              About
+            <a href="#" className="text-white hover:text-green-400 transition">
+              About Me
             </a>
-            <a href="#" className="text-white hover:text-yellow-400 transition">
+            <a href="#" className="text-white hover:text-green-400 transition">
               Get In Touch
             </a>
           </div>
 
-          <div className="flex-1 flex justify-center">
-            <img src={Hello} alt="hello" className="w-20" />
+          {/* Hello Logo: จัดกลาง */}
+          <div className="hidden md:flex justify-center flex-grow">
+            <img
+              src={Hello}
+              alt="hello"
+              className={`w-12 md:w-16 ${neonTeal}`}
+            />
           </div>
 
-          <div className="flex-1 text-white flex gap-5 justify-end text-2xl">
-            <FaGithub />
-            <FaInstagram />
-            <FaTwitter />
-            <FaLinkedin />
+          {/* Social Icons: จัดขวา */}
+          <div className="text-white flex gap-5 text-xl md:text-2xl">
+            <FaGithub className="hover:text-green-400 transition cursor-pointer" />
+            <FaInstagram className="hover:text-green-400 transition cursor-pointer" />
+            <FaTwitter className="hover:text-green-400 transition cursor-pointer" />
+            <FaLinkedin className="hover:text-green-400 transition cursor-pointer" />
           </div>
         </div>
 
-        {/* 2 text */}
-        <div style={{ fontFamily: "Monomaniac One" }} className="flex justify-center items-center h-[60vh]">
-          <div className="border-4 border-yellow-400 px-10 py-6 text-center rounded-md">
-            <h1 className="text-3xl text-white mb-2">
+        {/* 3. Main Text and Profile Image Section */}
+        <div
+          style={{ fontFamily: "Monomaniac One" }}
+          className="flex-grow flex justify-center items-center w-full mt-10"
+        >
+          <div className="text-center max-w-full px-4">
+            {/* ชื่อ */}
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white mb-4">
               Somrak Sudyodjing
             </h1>
-            <h1 className="text-2xl text-cyan-400 mb-2">
+
+            {/* ตำแหน่ง */}
+            <h1
+              className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl ${neonTeal} mb-4`}
+            >
               Freelance Web Developer
             </h1>
-            <h1 className="text-xl text-white">
-              Based In <span className="text-yellow-400">THAILAND</span>
+
+            {/* ที่ตั้ง */}
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white mb-12">
+              Based In THAILAND
             </h1>
+
+            {/* Profile Image */}
+            <div className="flex justify-center mt-12">
+              <img
+                src={Profile}
+                alt="profile"
+                className={`w-40 sm:w-48 md:w-56 rounded-full border-4 ${neonBorder} shadow-lg shadow-[#01D5A2]/50 object-cover`}
+              />
+            </div>
           </div>
         </div>
-        {/* 3 img */}
       </div>
     </>
   );

@@ -1,0 +1,60 @@
+import React from "react";
+import Hello from "../assets/ImgA/Hello.png";
+import Profile from "../assets/ImgA/Profile.png";
+import { FaGithub, FaInstagram, FaTwitter, FaLinkedin } from "react-icons/fa";
+
+export default function MyPageA() {
+  return (
+    <>
+      <div className="w-full h-lvh flex flex-col items-center bg-black">
+        {/* 1 menu */}
+        <div
+          style={{ fontFamily: "Monomaniac One" }}
+          className="w-10/12 mx-auto flex mt-16 items-center"
+        >
+          <div className="flex-1 flex gap-10 text-xl">
+            <a href="#" className="text-white hover:text-yellow-400 transition">
+              Portfolio
+            </a>
+            <a href="#" className="text-white hover:text-yellow-400 transition">
+              About
+            </a>
+            <a href="#" className="text-white hover:text-yellow-400 transition">
+              Get In Touch
+            </a>
+          </div>
+
+          <div className="flex-1 flex justify-center">
+            <img src={Hello} alt="hello" className="w-20" />
+          </div>
+
+          <div className="flex-1 text-white flex gap-5 justify-end text-2xl">
+            <FaGithub />
+            <FaInstagram />
+            <FaTwitter />
+            <FaLinkedin />
+          </div>
+        </div>
+
+        {/* 2 text */}
+        <div style={{ fontFamily: "Monomaniac One" }}
+          className="flex justify-center items-center h-[60vh]" >
+          <div className="text-center">
+            <h1 className="text-3xl text-white mb-2">Somrak Sudyodjing</h1>
+            <h1 className="text-3xl text-[#01D5A2] mb-2">
+              Freelance Web Developer
+            </h1>
+            <h1 className="text-3xl text-white">
+              Based In THAILAND
+            </h1>
+
+            {/* รูป */}
+            <div className="flex justify-center mt-8"></div>
+              <img src={Profile} alt="profile" className="w-48 rounded-full border-4 border-white" />
+          </div>
+        </div>
+        {/* 3 img */}
+      </div>
+    </>
+  );
+}

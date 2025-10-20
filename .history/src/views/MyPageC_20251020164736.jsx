@@ -1,0 +1,109 @@
+
+import React from "react";
+import img1 from "../assets/ImgC/img1.png"; // Hero Image
+
+import { FaLinkedin, FaGithub, FaXTwitter, FaInstagram } from "react-icons/fa6";
+
+export default function MyPageC() {
+  const primaryBlue = "text-[#3b6bf0]";
+  const darkBlueBg = "bg-[#07124a]";
+  const contactButtonBg = "bg-[#3b6bf0]";
+
+  return (
+    // Body Background
+    <div className={`w-full min-h-screen ${darkBlueBg} text-white font-sans`}>
+      {/* 1. Top Navbar */}
+      <div className="w-full bg-transparent">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <div className="flex items-center justify-between py-5 relative">
+            {/* Logo */}
+            <div
+              style={{ fontFamily: "Bebas Neue" }}
+              className={`text-3xl text-white pl-4 border-l-4 border-[#3b6bf0]`}
+            >
+              Peeraphat
+            </div>
+
+            {/* Menu Links */}
+            <nav
+              style={{ fontFamily: "Inter" }}
+              className="flex gap-8 text-sm font-bold text-white"
+            >
+              <a href="#work" className="hover:text-[#3b6bf0] transition">
+                Work
+              </a>
+              <a href="#about" className="hover:text-[#3b6bf0] transition">
+                About
+              </a>
+              <a href="#contact" className="hover:text-[#3b6bf0] transition">
+                Contact
+              </a>
+            </nav>
+            {/* Underline */}
+            <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#3b6bf0]" />
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-[1200px] mx-auto px-6 py-24">
+        {" "}
+        {/* 2. Hero Section */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start mb-24">
+          {/* Left: Text, Button, Icons */}
+          <div
+            style={{ fontFamily: "Bebas Neue" }}
+            className="order-2 md:order-1"
+          >
+            <h1 className="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
+              HI, I AM
+              <br />
+              <span> Peeraphat k. </span>
+            </h1>
+
+            {/* Subtext */}
+            <p
+              style={{ fontFamily: "Prompt" }}
+              className="text-gray-300 max-w-lg mb-8"
+            >
+              นักพัฒนาเว็บไซต์ฟรอนท์เอนด์จากประเทศไทย
+              <br />
+              ที่มีความหลงใหลในการสร้าง
+              เว็บไซต์ที่เข้าถึงได้และเป็นมิตรกับผู้ใช้
+            </p>
+
+            <div className="flex items-center gap-4">
+              {/* CONTACT ME Button */}
+              <button className="relative bg-[#3b6bf0] text-black px-6 pr-10 py-3 rounded-full text-sm font-semibold overflow-visible">
+                CONTACT ME
+                <span
+                  className="absolute right-3 top-1/2 transform -translate-y-1/2 w-3 h-3 bg-black rounded-full"
+                  aria-hidden="true"
+                />
+              </button>
+
+              {/* Social Icons (ไม่เป็นวงกลมและมีสีเดียวกับข้อความ) */}
+              <div className="w-9 h-9 rounded-full bg-[#0f1a44] flex items-center justify-center text-[#7A99E9">
+                <FaLinkedin />
+              </div>
+              <div className="w-9 h-9 rounded-full bg-[#0f1a44] flex items-center justify-center text-gray-300">
+                <FaGithub />
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Hero Image */}
+          <div className="flex justify-center md:justify-end order-1 md:order-2">
+            {/* Image Container: */}
+            <div className="w-80 md:w-[420px] rounded-xl overflow-hidden shadow-2xl shadow-black/50">
+              <img
+                src={img1}
+                alt="hero"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
